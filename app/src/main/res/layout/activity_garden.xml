@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FFF8F0"
+    android:fitsSystemWindows="true">
+
+    <!-- Header -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingLeft="24dp"
+        android:paddingTop="24dp"
+        android:paddingRight="24dp"
+        android:paddingBottom="16dp"
+        android:fitsSystemWindows="true">
+
+        <TextView
+            android:id="@+id/backBtn"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_centerVertical="true"
+            android:gravity="center"
+            android:text="←"
+            android:textSize="22sp"
+            android:textColor="#3D2C2C"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackgroundBorderless" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:fontFamily="serif"
+            android:textStyle="bold"
+            android:text="your garden 🌱"
+            android:textSize="20sp"
+            android:textColor="#3D2C2C" />
+
+    </RelativeLayout>
+
+    <!-- Legend -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingLeft="20dp"
+        android:paddingRight="20dp"
+        android:paddingBottom="12dp"
+        android:gravity="center">
+
+        <TextView android:text="🥀" android:textSize="14sp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginEnd="2dp"/>
+        <TextView android:text="💜" android:textSize="14sp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginEnd="2dp"/>
+        <TextView android:text="🌸" android:textSize="14sp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginEnd="2dp"/>
+        <TextView android:text="🪷" android:textSize="14sp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginEnd="2dp"/>
+        <TextView android:text="🌺" android:textSize="14sp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginEnd="2dp"/>
+        <TextView android:text="🌼" android:textSize="14sp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginEnd="2dp"/>
+        <TextView android:text="🌻" android:textSize="14sp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"/>
+
+        <TextView
+            android:text="sad → joyful"
+            android:textSize="11sp"
+            android:textColor="#C09090"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+    </LinearLayout>
+
+    <!-- Scrollable calendar -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:id="@+id/gardenContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingLeft="20dp"
+            android:paddingRight="20dp"
+            android:paddingBottom="32dp" />
+
+    </ScrollView>
+
+</LinearLayout>

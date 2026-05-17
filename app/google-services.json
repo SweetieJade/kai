@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "477915408881",
+    "project_id": "kai2-e5e9c",
+    "storage_bucket": "kai2-e5e9c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:477915408881:android:823cc6c0ac60481b44bc50",
+        "android_client_info": {
+          "package_name": "com.example.kai"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBqdniG_yUPz4vdSbo-t1xPPE5fC8aefcg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FFF8F0"
+    android:fitsSystemWindows="true">
+
+    <!-- Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingLeft="16dp"
+        android:paddingTop="24dp"
+        android:paddingRight="16dp"
+        android:paddingBottom="12dp"
+        android:fitsSystemWindows="true">
+
+        <TextView
+            android:id="@+id/backBtn"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:gravity="center"
+            android:text="←"
+            android:textSize="22sp"
+            android:textColor="#3D2C2C"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackgroundBorderless" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:fontFamily="serif"
+            android:textStyle="bold"
+            android:text="journal 📔"
+            android:textSize="20sp"
+            android:textColor="#3D2C2C" />
+
+        <TextView
+            android:id="@+id/helpBtn"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/circle_bg"
+            android:gravity="center"
+            android:text="?"
+            android:textSize="13sp"
+            android:textColor="#C09090"
+            android:textStyle="bold"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <TextView
+            android:id="@+id/newEntryBtn"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:background="@drawable/circle_bg_pink"
+            android:gravity="center"
+            android:text="+"
+            android:textSize="26sp"
+            android:textColor="#3D2C2C"
+            android:clickable="true"
+            android:focusable="true" />
+
+    </LinearLayout>
+
+    <!-- Toggle row -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:paddingBottom="12dp">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:orientation="horizontal"
+            android:background="@drawable/pill_bg"
+            android:paddingLeft="4dp"
+            android:paddingRight="4dp">
+
+            <TextView
+                android:id="@+id/listToggleBtn"
+                android:layout_width="80dp"
+                android:layout_height="28dp"
+                android:layout_gravity="center_vertical"
+                android:gravity="center"
+                android:text="list"
+                android:textSize="13sp"
+                android:textColor="#3D2C2C"
+                android:fontFamily="serif"
+                android:textStyle="bold"
+                android:background="@drawable/circle_bg_pink"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <TextView
+                android:id="@+id/calendarToggleBtn"
+                android:layout_width="80dp"
+                android:layout_height="28dp"
+                android:layout_gravity="center_vertical"
+                android:gravity="center"
+                android:text="calendar"
+                android:textSize="13sp"
+                android:textColor="#A08080"
+                android:fontFamily="serif"
+                android:clickable="true"
+                android:focusable="true" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- List view -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/journalList"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp"
+        android:paddingBottom="24dp"
+        android:clipToPadding="false"
+        android:visibility="visible" />
+
+    <!-- Calendar view -->
+    <ScrollView
+        android:id="@+id/calendarScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/calendarContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingLeft="20dp"
+            android:paddingRight="20dp"
+            android:paddingBottom="32dp" />
+
+    </ScrollView>
+
+</LinearLayout>

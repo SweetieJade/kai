@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:background="#FFF8F0"
+    android:fitsSystemWindows="true"
+    android:padding="32dp">
+
+    <TextView
+        android:text="📔"
+        android:textSize="52sp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp" />
+
+    <TextView
+        android:id="@+id/pinTitleTv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="serif"
+        android:textStyle="bold"
+        android:text="enter your PIN"
+        android:textSize="22sp"
+        android:textColor="#3D2C2C"
+        android:layout_marginBottom="8dp" />
+
+    <TextView
+        android:id="@+id/pinSubtitleTv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="your journal is private 🌸"
+        android:textSize="13sp"
+        android:textColor="#A08080"
+        android:layout_marginBottom="40dp" />
+
+    <!-- PIN dots -->
+    <LinearLayout
+        android:id="@+id/pinDotsRow"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="40dp" />
+
+    <!-- PIN error -->
+    <TextView
+        android:id="@+id/pinErrorTv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text=""
+        android:textSize="13sp"
+        android:textColor="#E08080"
+        android:layout_marginBottom="16dp" />
+
+    <!-- Numpad -->
+    <GridLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:columnCount="3"
+        android:rowCount="4">
+
+        <!-- Row 1: 1 2 3 -->
+        <TextView android:id="@+id/pin1" style="@style/PinKey" android:text="1"/>
+        <TextView android:id="@+id/pin2" style="@style/PinKey" android:text="2"/>
+        <TextView android:id="@+id/pin3" style="@style/PinKey" android:text="3"/>
+        <!-- Row 2: 4 5 6 -->
+        <TextView android:id="@+id/pin4" style="@style/PinKey" android:text="4"/>
+        <TextView android:id="@+id/pin5" style="@style/PinKey" android:text="5"/>
+        <TextView android:id="@+id/pin6" style="@style/PinKey" android:text="6"/>
+        <!-- Row 3: 7 8 9 -->
+        <TextView android:id="@+id/pin7" style="@style/PinKey" android:text="7"/>
+        <TextView android:id="@+id/pin8" style="@style/PinKey" android:text="8"/>
+        <TextView android:id="@+id/pin9" style="@style/PinKey" android:text="9"/>
+        <!-- Row 4: bio 0 del -->
+        <TextView android:id="@+id/pinBio" style="@style/PinKey" android:text="🪷"/>
+        <TextView android:id="@+id/pin0" style="@style/PinKey" android:text="0"/>
+        <TextView android:id="@+id/pinDel" style="@style/PinKey" android:text="⌫"/>
+
+    </GridLayout>
+
+</LinearLayout>
