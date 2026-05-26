@@ -46,7 +46,6 @@ public class JournalActivity extends AppCompatActivity {
     private final SimpleDateFormat keyFmt =
             new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
 
-    // PIN launcher
     private final ActivityResultLauncher<Intent> pinLauncher =
             registerForActivityResult(
                     new ActivityResultContracts.StartActivityForResult(),
@@ -55,15 +54,14 @@ public class JournalActivity extends AppCompatActivity {
                             unlocked = true;
                             loadEntries();
                         } else {
-                            finish(); // Didn't unlock — go back
+                            finish();
                         }
                     });
 
-    // New entry launcher
     private final ActivityResultLauncher<Intent> newEntryLauncher =
             registerForActivityResult(
                     new ActivityResultContracts.StartActivityForResult(),
-                    result -> loadEntries()); // Refresh after writing
+                    result -> loadEntries());
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -80,7 +78,6 @@ public class JournalActivity extends AppCompatActivity {
 
         journalList.setLayoutManager(new LinearLayoutManager(this));
         adapter = new JournalAdapter(this, entries, entry -> {
-            // Open entry for editing
             Intent intent = new Intent(this, JournalEntryActivity.class);
             intent.putExtra(JournalEntryActivity.EXTRA_ENTRY_ID,   entry.getId());
             intent.putExtra(JournalEntryActivity.EXTRA_ENTRY_TEXT, entry.getText());
@@ -103,18 +100,15 @@ public class JournalActivity extends AppCompatActivity {
 
         // PIN check
         if (!PinLockActivity.hasPinSet(this)) {
-            // First time — set up PIN
             Intent intent = new Intent(this, PinLockActivity.class);
             intent.putExtra("mode", PinLockActivity.MODE_SETUP);
             pinLauncher.launch(intent);
         } else {
-            // Unlock
             Intent intent = new Intent(this, PinLockActivity.class);
             intent.putExtra("mode", PinLockActivity.MODE_UNLOCK);
             pinLauncher.launch(intent);
         }
 
-        // Guide
         if (!GuideManager.hasSeenGuide(this, "journal")) {
             journalList.postDelayed(this::showGuide, 600);
         }
@@ -130,8 +124,6 @@ public class JournalActivity extends AppCompatActivity {
                         "tap + and choose 'prompted'\nto get today's writing prompt.\na new one appears every day."),
                 new GuideManager.GuideStep("📝", "free write",
                         "choose 'free write' to open\na blank page and write whatever\nis on your mind."),
-                new GuideManager.GuideStep("📷", "add photos",
-                        "you can attach a photo to\nany entry to remember a moment.\nphotos are saved on your device."),
                 new GuideManager.GuideStep("🗓", "calendar view",
                         "toggle to calendar view to see\nwhich days you've journaled\nover the past 3 months.")
         };
@@ -159,9 +151,7 @@ public class JournalActivity extends AppCompatActivity {
         title.setPadding(0, 0, 0, dp(20));
         root.addView(title);
 
-        // Free write option
-        LinearLayout freeCard = makeOptionRow("📝", "free write",
-                "blank page, your words");
+        LinearLayout freeCard = makeOptionRow("📝", "free write", "blank page, your words");
         freeCard.setOnClickListener(v -> {
             dialog.dismiss();
             Intent intent = new Intent(this, JournalEntryActivity.class);
@@ -170,12 +160,13 @@ public class JournalActivity extends AppCompatActivity {
         });
         root.addView(freeCard);
 
-        root.addView(spacer(10));
+        View spacer = new View(this);
+        spacer.setLayoutParams(new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, dp(10)));
+        root.addView(spacer);
 
-        // Prompted option
         String todayPrompt = JournalRepository.getDailyPrompt();
-        LinearLayout promptedCard = makeOptionRow("✨", "today's prompt",
-                todayPrompt);
+        LinearLayout promptedCard = makeOptionRow("✨", "today's prompt", todayPrompt);
         promptedCard.setOnClickListener(v -> {
             dialog.dismiss();
             Intent intent = new Intent(this, JournalEntryActivity.class);
@@ -213,9 +204,7 @@ public class JournalActivity extends AppCompatActivity {
                 adapter.notifyDataSetChanged();
                 if (!showingList) buildCalendar();
             }
-
-            @Override
-            public void onError(Exception e) {}
+            @Override public void onError(Exception e) {}
         });
     }
 
@@ -252,16 +241,14 @@ public class JournalActivity extends AppCompatActivity {
     private void buildCalendar() {
         calendarContainer.removeAllViews();
 
-        // Build dateKey → hasEntry map
         Map<String, Boolean> entryDays = new HashMap<>();
         for (JournalEntry e : entries) {
             if (e.getDateKey() != null) entryDays.put(e.getDateKey(), true);
         }
 
-        Calendar cal = Calendar.getInstance();
+        Calendar cal   = Calendar.getInstance();
         cal.add(Calendar.MONTH, -2);
         cal.set(Calendar.DAY_OF_MONTH, 1);
-
         Calendar today = Calendar.getInstance();
 
         for (int m = 0; m < 3; m++) {
@@ -278,7 +265,6 @@ public class JournalActivity extends AppCompatActivity {
             monthLabel.setLayoutParams(mlp);
             calendarContainer.addView(monthLabel);
 
-            // Day headers
             String[] days = {"S","M","T","W","T","F","S"};
             LinearLayout headerRow = new LinearLayout(this);
             headerRow.setOrientation(LinearLayout.HORIZONTAL);
@@ -338,8 +324,8 @@ public class JournalActivity extends AppCompatActivity {
 
         if (dateKey == null) return cell;
 
-        String dayNum = dateKey.substring(8).replaceFirst("^0", "");
-        String todayKey = keyFmt.format(today.getTime());
+        String dayNum    = dateKey.substring(8).replaceFirst("^0", "");
+        String todayKey  = keyFmt.format(today.getTime());
         boolean isToday  = dateKey.equals(todayKey);
         boolean isFuture = dateKey.compareTo(todayKey) > 0;
         boolean hasEntry = entryDays.containsKey(dateKey);
@@ -372,16 +358,6 @@ public class JournalActivity extends AppCompatActivity {
         circle.addView(numTv);
         cell.addView(circle);
 
-        // Click to filter entries for that day
-        if (hasEntry) {
-            final String dk = dateKey;
-            cell.setClickable(true);
-            cell.setOnClickListener(v -> {
-                switchToList();
-                // Scroll to first entry for this day — basic highlight
-            });
-        }
-
         return cell;
     }
 
@@ -391,8 +367,6 @@ public class JournalActivity extends AppCompatActivity {
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setBackground(getResources().getDrawable(
-                android.R.drawable.list_selector_background, getTheme()));
         row.setPadding(dp(16), dp(14), dp(16), dp(14));
         row.setClickable(true);
         row.setFocusable(true);
@@ -434,13 +408,6 @@ public class JournalActivity extends AppCompatActivity {
 
         row.addView(textCol);
         return row;
-    }
-
-    private View spacer(int heightDp) {
-        View v = new View(this);
-        v.setLayoutParams(new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, dp(heightDp)));
-        return v;
     }
 
     private int dp(int v) {

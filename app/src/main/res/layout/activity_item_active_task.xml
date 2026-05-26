@@ -66,6 +66,19 @@
             android:clickable="true"
             android:focusable="true" />
 
+        <!-- Timer button -->
+        <TextView
+            android:id="@+id/timerBtn"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/circle_bg"
+            android:gravity="center"
+            android:text="⏱"
+            android:textSize="16sp"
+            android:clickable="true"
+            android:focusable="true" />
+
     </LinearLayout>
 
 </androidx.cardview.widget.CardView>

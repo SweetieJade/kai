@@ -1,11 +1,10 @@
 package com.example.kai;
 
 import android.app.Dialog;
-import android.content.Context;
+import android.app.TimePickerDialog;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
-import android.text.InputType;
 import android.view.Gravity;
 import android.view.View;
 import android.view.Window;
@@ -32,26 +31,24 @@ public class SleepActivity extends AppCompatActivity {
 
     private SleepChartView chartView;
     private TextView       monthLabel, avgLabel, weekAvgTv, weekQualityTv, goodNightMsg;
-    private Sleeprepository repo;
+    private SleepRepository repo;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_sleep);
 
-        repo = new Sleeprepository();
+        repo = new SleepRepository();
 
-        chartView    = findViewById(R.id.sleepChart);
-        monthLabel   = findViewById(R.id.monthLabel);
-        avgLabel     = findViewById(R.id.avgLabel);
-        weekAvgTv    = findViewById(R.id.weekAvgTv);
-        weekQualityTv= findViewById(R.id.weekQualityTv);
-        goodNightMsg = findViewById(R.id.goodNightMsg);
+        chartView     = findViewById(R.id.sleepChart);
+        monthLabel    = findViewById(R.id.monthLabel);
+        avgLabel      = findViewById(R.id.avgLabel);
+        weekAvgTv     = findViewById(R.id.weekAvgTv);
+        weekQualityTv = findViewById(R.id.weekQualityTv);
+        goodNightMsg  = findViewById(R.id.goodNightMsg);
 
-        // Good night message
-        goodNightMsg.setText(Sleeprepository.randomGoodNightMessage());
+        goodNightMsg.setText(SleepRepository.randomGoodNightMessage());
 
-        // Month label
         String month = new SimpleDateFormat("MMMM yyyy", Locale.getDefault())
                 .format(new Date());
         monthLabel.setText(month);
@@ -71,125 +68,155 @@ public class SleepActivity extends AppCompatActivity {
         loadData();
     }
 
-    @Override
-    protected void onResume() {
-        super.onResume();
-        loadData();
-    }
-
-    // ── Load data ──────────────────────────────────────────────────
-
     private void loadData() {
-        repo.loadAll(new Sleeprepository.OnLoadListener() {
+        repo.loadAll(new SleepRepository.OnLoadListener() {
             @Override
             public void onLoaded(List<SleepEntry> entries) {
                 Map<String, Float> chartData = new HashMap<>();
-                float weekTotal   = 0f;
-                int   weekCount   = 0;
-                float weekQuality = 0f;
+                final float[] weekTotal   = {0f};
+                final int[]   weekCount   = {0};
+                final float[] weekQuality = {0f};
 
-                Calendar today    = Calendar.getInstance();
-                Calendar weekAgo  = Calendar.getInstance();
+                Calendar weekAgo = Calendar.getInstance();
                 weekAgo.add(Calendar.DAY_OF_YEAR, -7);
 
                 for (SleepEntry e : entries) {
                     if (e.getDateKey() != null) {
                         chartData.put(e.getDateKey(), e.getHours());
                     }
-                    // Weekly avg
-                    if (e.getTimestamp() != null) {
-                        Date d = e.getTimestamp().toDate();
-                        if (d.after(weekAgo.getTime())) {
-                            weekTotal   += e.getHours();
-                            weekQuality += e.getQuality();
-                            weekCount++;
-                        }
+                    if (e.getTimestamp() != null &&
+                            e.getTimestamp().toDate().after(weekAgo.getTime())) {
+                        weekTotal[0]   += e.getHours();
+                        weekQuality[0] += e.getQuality();
+                        weekCount[0]++;
                     }
                 }
 
-                chartView.setData(chartData);
-
-                if (weekCount > 0) {
-                    float avg = weekTotal / weekCount;
-                    float q   = weekQuality / weekCount;
-                    weekAvgTv.setText(String.format(Locale.getDefault(),
-                            "%.1f hrs", avg));
-                    weekQualityTv.setText(SleepEntry.qualityLabel(Math.round(q)));
-                    avgLabel.setText(String.format(Locale.getDefault(),
-                            "avg %.1f hrs this week", avg));
-                } else {
-                    weekAvgTv.setText("— hrs");
-                    weekQualityTv.setText("no data yet");
-                    avgLabel.setText("log your first sleep 🌙");
-                }
+                runOnUiThread(() -> {
+                    chartView.setData(chartData);
+                    if (weekCount[0] > 0) {
+                        float avg = weekTotal[0] / weekCount[0];
+                        float q   = weekQuality[0] / weekCount[0];
+                        weekAvgTv.setText(String.format(Locale.getDefault(), "%.1f hrs", avg));
+                        weekQualityTv.setText(SleepEntry.qualityLabel(Math.round(q)));
+                        avgLabel.setText(String.format(Locale.getDefault(),
+                                "avg %.1f hrs this week", avg));
+                    } else {
+                        weekAvgTv.setText("— hrs");
+                        weekQualityTv.setText("no data yet");
+                        avgLabel.setText("log your first sleep 🌙");
+                    }
+                });
             }
-
             @Override public void onError(Exception e) {}
         });
     }
 
-    // ── Log dialog ─────────────────────────────────────────────────
-
     private void showLogDialog() {
         Dialog dialog = new Dialog(this);
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setCancelable(true);
+
+        final int[] sleepHour   = {23};
+        final int[] sleepMinute = {0};
+        final int[] wakeHour    = {7};
+        final int[] wakeMinute  = {0};
+        final boolean[] cancelled = {false};
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setPadding(dp(24), dp(24), dp(24), dp(24));
         root.setBackgroundColor(Color.parseColor("#F0F4FF"));
 
-        // Title
         TextView title = makeText("log your sleep 🌙", 20, "#2C2C4A", true);
         title.setPadding(0, 0, 0, dp(6));
         root.addView(title);
 
-        // Cute message
-        TextView msg = makeText(Sleeprepository.randomGoodNightMessage(),
+        TextView msg = makeText(SleepRepository.randomGoodNightMessage(),
                 13, "#9090C0", false);
         msg.setTypeface(android.graphics.Typeface.create(
                 android.graphics.Typeface.SERIF, android.graphics.Typeface.ITALIC));
         msg.setPadding(0, 0, 0, dp(20));
         root.addView(msg);
 
-        // Sleep time
-        root.addView(makeText("sleep time", 12, "#9090C0", false));
-        EditText sleepTimeInput = makeInput("e.g. 23:00");
-        root.addView(sleepTimeInput);
-        root.addView(spacer(12));
+        LinearLayout timesRow = new LinearLayout(this);
+        timesRow.setOrientation(LinearLayout.HORIZONTAL);
+        timesRow.setPadding(0, 0, 0, dp(8));
 
-        // Wake time
-        root.addView(makeText("wake time", 12, "#9090C0", false));
-        EditText wakeTimeInput = makeInput("e.g. 07:00");
-        root.addView(wakeTimeInput);
-        root.addView(spacer(12));
+        LinearLayout sleepCol = new LinearLayout(this);
+        sleepCol.setOrientation(LinearLayout.VERTICAL);
+        sleepCol.setLayoutParams(new LinearLayout.LayoutParams(
+                0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+        TextView sleepLabel = makeText("fell asleep", 11, "#9090C0", false);
+        sleepLabel.setPadding(0, 0, 0, dp(6));
+        sleepCol.addView(sleepLabel);
+        TextView sleepTimeTv = new TextView(this);
+        sleepTimeTv.setText("23:00");
+        sleepTimeTv.setTextSize(28);
+        sleepTimeTv.setTextColor(Color.parseColor("#2C2C4A"));
+        sleepTimeTv.setTypeface(android.graphics.Typeface.SERIF,
+                android.graphics.Typeface.BOLD);
+        sleepTimeTv.setClickable(true);
+        sleepTimeTv.setFocusable(true);
+        sleepTimeTv.setOnClickListener(v -> new TimePickerDialog(this, (tp, h, m) -> {
+            sleepHour[0]   = h;
+            sleepMinute[0] = m;
+            sleepTimeTv.setText(String.format(Locale.getDefault(), "%02d:%02d", h, m));
+        }, sleepHour[0], sleepMinute[0], true).show());
+        sleepCol.addView(sleepTimeTv);
+        timesRow.addView(sleepCol);
 
-        // Hours
-        root.addView(makeText("total hours slept", 12, "#9090C0", false));
-        EditText hoursInput = makeInput("e.g. 7.5");
-        hoursInput.setInputType(InputType.TYPE_CLASS_NUMBER |
-                InputType.TYPE_NUMBER_FLAG_DECIMAL);
-        root.addView(hoursInput);
-        root.addView(spacer(16));
+        TextView arrow = makeText("→", 20, "#9090C0", false);
+        arrow.setGravity(Gravity.CENTER);
+        arrow.setPadding(dp(12), dp(20), dp(12), 0);
+        timesRow.addView(arrow);
 
-        // Quality stars
+        LinearLayout wakeCol = new LinearLayout(this);
+        wakeCol.setOrientation(LinearLayout.VERTICAL);
+        wakeCol.setLayoutParams(new LinearLayout.LayoutParams(
+                0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+        TextView wakeLabel = makeText("woke up", 11, "#9090C0", false);
+        wakeLabel.setPadding(0, 0, 0, dp(6));
+        wakeCol.addView(wakeLabel);
+        TextView wakeTimeTv = new TextView(this);
+        wakeTimeTv.setText("07:00");
+        wakeTimeTv.setTextSize(28);
+        wakeTimeTv.setTextColor(Color.parseColor("#2C2C4A"));
+        wakeTimeTv.setTypeface(android.graphics.Typeface.SERIF,
+                android.graphics.Typeface.BOLD);
+        wakeTimeTv.setClickable(true);
+        wakeTimeTv.setFocusable(true);
+        wakeTimeTv.setOnClickListener(v -> new TimePickerDialog(this, (tp, h, m) -> {
+            wakeHour[0]   = h;
+            wakeMinute[0] = m;
+            wakeTimeTv.setText(String.format(Locale.getDefault(), "%02d:%02d", h, m));
+        }, wakeHour[0], wakeMinute[0], true).show());
+        wakeCol.addView(wakeTimeTv);
+        timesRow.addView(wakeCol);
+        root.addView(timesRow);
+
+        TextView hint = makeText("tap the times above to change them 👆",
+                12, "#9090C0", false);
+        hint.setPadding(0, 0, 0, dp(20));
+        root.addView(hint);
+
         root.addView(makeText("sleep quality", 12, "#9090C0", false));
         LinearLayout starsRow = new LinearLayout(this);
         starsRow.setOrientation(LinearLayout.HORIZONTAL);
-        starsRow.setPadding(0, dp(8), 0, dp(16));
+        starsRow.setPadding(0, dp(8), 0, dp(20));
         final int[] selectedQuality = {3};
         TextView[] stars = new TextView[5];
         for (int i = 0; i < 5; i++) {
             final int q = i + 1;
             TextView star = new TextView(this);
-            star.setText(q <= selectedQuality[0] ? "★" : "☆");
+            star.setText(q <= 3 ? "★" : "☆");
             star.setTextSize(28);
-            star.setTextColor(q <= selectedQuality[0]
+            star.setTextColor(q <= 3
                     ? Color.parseColor("#7E57C2")
                     : Color.parseColor("#C0B0E0"));
             star.setPadding(dp(4), 0, dp(4), 0);
+            star.setClickable(true);
             stars[i] = star;
-            final int idx = i;
             star.setOnClickListener(v -> {
                 selectedQuality[0] = q;
                 for (int j = 0; j < 5; j++) {
@@ -199,20 +226,22 @@ public class SleepActivity extends AppCompatActivity {
                             : Color.parseColor("#C0B0E0"));
                 }
             });
-            star.setClickable(true);
             starsRow.addView(star);
         }
         root.addView(starsRow);
 
-        // Note
         root.addView(makeText("a note (optional)", 12, "#9090C0", false));
-        EditText noteInput = makeInput("how did you sleep?");
-        noteInput.setInputType(InputType.TYPE_CLASS_TEXT);
-        noteInput.setMinLines(2);
+        EditText noteInput = new EditText(this);
+        noteInput.setHint("how did you sleep?");
+        noteInput.setTextColor(Color.parseColor("#2C2C4A"));
+        noteInput.setHintTextColor(Color.parseColor("#B0B0D0"));
+        noteInput.setTextSize(15);
+        noteInput.setBackgroundTintList(android.content.res.ColorStateList.valueOf(
+                Color.parseColor("#C5CAE9")));
+        noteInput.setPadding(dp(4), dp(6), dp(4), dp(6));
         root.addView(noteInput);
         root.addView(spacer(20));
 
-        // Buttons
         LinearLayout btnRow = new LinearLayout(this);
         btnRow.setOrientation(LinearLayout.HORIZONTAL);
 
@@ -221,11 +250,14 @@ public class SleepActivity extends AppCompatActivity {
         cancelBtn.setLayoutParams(new LinearLayout.LayoutParams(
                 0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
         cancelBtn.setGravity(Gravity.CENTER);
-        cancelBtn.setOnClickListener(v -> dialog.dismiss());
+        cancelBtn.setOnClickListener(v -> {
+            cancelled[0] = true;
+            dialog.dismiss();
+        });
         btnRow.addView(cancelBtn);
 
-        TextView saveBtn = makeText("save 🌙", 14, "#2C2C4A", true);
-        saveBtn.setBackgroundColor(Color.parseColor("#B39DDB"));
+        TextView saveBtn = makeText("save 🌙", 14, "#FFFFFF", true);
+        saveBtn.setBackgroundColor(Color.parseColor("#7E57C2"));
         saveBtn.setPadding(dp(16), dp(10), dp(16), dp(10));
         LinearLayout.LayoutParams saveLp = new LinearLayout.LayoutParams(
                 0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
@@ -233,40 +265,42 @@ public class SleepActivity extends AppCompatActivity {
         saveBtn.setLayoutParams(saveLp);
         saveBtn.setGravity(Gravity.CENTER);
         saveBtn.setOnClickListener(v -> {
-            String hoursStr = hoursInput.getText().toString().trim();
-            if (hoursStr.isEmpty()) {
-                Toast.makeText(this, "please enter hours slept 🌙",
+            float hours = calculateHours(
+                    sleepHour[0], sleepMinute[0],
+                    wakeHour[0],  wakeMinute[0]);
+
+            if (hours <= 0 || hours > 24) {
+                Toast.makeText(this,
+                        "check your times — something looks off 🌙",
                         Toast.LENGTH_SHORT).show();
                 return;
             }
-            float hours;
-            try { hours = Float.parseFloat(hoursStr); }
-            catch (Exception e) {
-                Toast.makeText(this, "enter a valid number",
-                        Toast.LENGTH_SHORT).show();
-                return;
-            }
+
+            // Dismiss immediately
+            dialog.dismiss();
+
+            String sleepTimeStr = String.format(Locale.getDefault(),
+                    "%02d:%02d", sleepHour[0], sleepMinute[0]);
+            String wakeTimeStr  = String.format(Locale.getDefault(),
+                    "%02d:%02d", wakeHour[0], wakeMinute[0]);
 
             SleepEntry entry = new SleepEntry(
-                    repo.getUserId(),
-                    hours,
-                    sleepTimeInput.getText().toString().trim(),
-                    wakeTimeInput.getText().toString().trim(),
-                    selectedQuality[0],
-                    noteInput.getText().toString().trim(),
-                    new Timestamp(new Date()),
-                    Sleeprepository.todayKey()
-            );
+                    repo.getUserId(), hours, sleepTimeStr, wakeTimeStr,
+                    selectedQuality[0], noteInput.getText().toString().trim(),
+                    new Timestamp(new Date()), SleepRepository.todayKey());
 
-            repo.save(entry, new Sleeprepository.OnSaveListener() {
+            // Show confirmation immediately
+            showConfirmation(hours, selectedQuality[0]);
+
+            // Save in background
+            repo.save(entry, new SleepRepository.OnSaveListener() {
                 @Override public void onSuccess() {
-                    dialog.dismiss();
-                    showConfirmation(hours, selectedQuality[0]);
-                    loadData();
+                    runOnUiThread(() -> loadData());
                 }
                 @Override public void onError(Exception e) {
-                    Toast.makeText(SleepActivity.this,
-                            "error saving, try again", Toast.LENGTH_SHORT).show();
+                    runOnUiThread(() -> Toast.makeText(SleepActivity.this,
+                            "couldn't save — check connection 🌙",
+                            Toast.LENGTH_SHORT).show());
                 }
             });
         });
@@ -278,7 +312,12 @@ public class SleepActivity extends AppCompatActivity {
         dialog.show();
     }
 
-    // ── Confirmation dialog ────────────────────────────────────────
+    private float calculateHours(int sleepH, int sleepM, int wakeH, int wakeM) {
+        int sleepMins = sleepH * 60 + sleepM;
+        int wakeMins  = wakeH  * 60 + wakeM;
+        if (wakeMins <= sleepMins) wakeMins += 24 * 60;
+        return (wakeMins - sleepMins) / 60f;
+    }
 
     private void showConfirmation(float hours, int quality) {
         Dialog dialog = new Dialog(this);
@@ -300,9 +339,13 @@ public class SleepActivity extends AppCompatActivity {
         title.setPadding(0, 0, 0, dp(8));
         root.addView(title);
 
-        TextView hoursLabel = makeText(
-                String.format(Locale.getDefault(), "%.1f hours", hours),
-                15, "#7E57C2", true);
+        int h = (int) hours;
+        int m = Math.round((hours - h) * 60);
+        String hoursStr = m > 0
+                ? String.format(Locale.getDefault(), "%dh %dm", h, m)
+                : String.format(Locale.getDefault(), "%d hours", h);
+
+        TextView hoursLabel = makeText(hoursStr, 15, "#7E57C2", true);
         hoursLabel.setGravity(Gravity.CENTER);
         hoursLabel.setPadding(0, 0, 0, dp(4));
         root.addView(hoursLabel);
@@ -313,17 +356,17 @@ public class SleepActivity extends AppCompatActivity {
         qualityLabel.setPadding(0, 0, 0, dp(20));
         root.addView(qualityLabel);
 
-        TextView msg = makeText(Sleeprepository.randomGoodNightMessage(),
+        TextView msg = makeText(SleepRepository.randomGoodNightMessage(),
                 13, "#9090C0", false);
         msg.setGravity(Gravity.CENTER);
         msg.setTypeface(android.graphics.Typeface.create(
                 android.graphics.Typeface.SERIF, android.graphics.Typeface.ITALIC));
-        msg.setPadding(0, 0, 0, dp(24));
+        msg.setPadding(dp(8), 0, dp(8), dp(24));
         root.addView(msg);
 
-        TextView closeBtn = makeText("sweet dreams 🌸", 15, "#2C2C4A", true);
+        TextView closeBtn = makeText("sweet dreams 🌸", 15, "#FFFFFF", true);
         closeBtn.setGravity(Gravity.CENTER);
-        closeBtn.setBackgroundColor(Color.parseColor("#B39DDB"));
+        closeBtn.setBackgroundColor(Color.parseColor("#7E57C2"));
         closeBtn.setPadding(dp(24), dp(12), dp(24), dp(12));
         closeBtn.setLayoutParams(new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
@@ -336,8 +379,6 @@ public class SleepActivity extends AppCompatActivity {
         dialog.show();
     }
 
-    // ── Guide ──────────────────────────────────────────────────────
-
     private void showGuide() {
         GuideManager.GuideStep[] steps = {
                 new GuideManager.GuideStep("🌙", "sleep tracker",
@@ -345,16 +386,14 @@ public class SleepActivity extends AppCompatActivity {
                 new GuideManager.GuideStep("📊", "your chart",
                         "the chart shows the current\nhalf of the month.\neach bar is one night's sleep."),
                 new GuideManager.GuideStep("+ log", "log your sleep",
-                        "tap + log to record your sleep.\nadd sleep time, wake time,\nhours and how you felt."),
+                        "tap + log, pick when you\nfell asleep and when you woke up.\nthe app calculates hours for you!"),
                 new GuideManager.GuideStep("⭐", "quality rating",
-                        "rate your sleep quality from\n1 star (rough night) to\n5 stars (slept like a cloud ☁️)."),
+                        "rate your sleep from\n1 star (rough night) to\n5 stars (slept like a cloud ☁️)."),
                 new GuideManager.GuideStep("📈", "weekly average",
                         "the card at the bottom shows\nyour average sleep hours\nand quality for this week.")
         };
         GuideManager.showGuide(this, "sleep", steps);
     }
-
-    // ── Helpers ────────────────────────────────────────────────────
 
     private void styleDialog(Dialog dialog) {
         Window window = dialog.getWindow();
@@ -376,18 +415,6 @@ public class SleepActivity extends AppCompatActivity {
         if (bold) tv.setTypeface(android.graphics.Typeface.SERIF,
                 android.graphics.Typeface.BOLD);
         return tv;
-    }
-
-    private EditText makeInput(String hint) {
-        EditText et = new EditText(this);
-        et.setHint(hint);
-        et.setTextColor(Color.parseColor("#2C2C4A"));
-        et.setHintTextColor(Color.parseColor("#B0B0D0"));
-        et.setTextSize(15);
-        et.setBackgroundTintList(android.content.res.ColorStateList.valueOf(
-                Color.parseColor("#C5CAE9")));
-        et.setPadding(dp(4), dp(6), dp(4), dp(6));
-        return et;
     }
 
     private View spacer(int heightDp) {

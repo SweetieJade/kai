@@ -28,7 +28,10 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+
         super.onCreate(savedInstanceState);
+
+
 
         // Check if user is already logged in — skip login screen
         prefs = getSharedPreferences("KaiPrefs", MODE_PRIVATE);

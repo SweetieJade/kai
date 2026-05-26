@@ -60,7 +60,7 @@ public class HistoryFragment extends Fragment {
 
         EmotionRepository emotionRepo = new EmotionRepository();
         JournalRepository journalRepo = new JournalRepository();
-        Sleeprepository   sleepRepo   = new Sleeprepository();
+        SleepRepository   sleepRepo   = new SleepRepository();
 
         // Step 1: load emotions
         emotionRepo.loadPast3Months(new EmotionRepository.OnLoadListener() {
@@ -98,7 +98,7 @@ public class HistoryFragment extends Fragment {
                         }
 
                         // Step 3: load sleep
-                        sleepRepo.loadPast3Months(new Sleeprepository.OnLoadListener() {
+                        sleepRepo.loadPast3Months(new SleepRepository.OnLoadListener() {
                             @Override
                             public void onLoaded(List<SleepEntry> sEntries) {
                                 for (SleepEntry s : sEntries) {

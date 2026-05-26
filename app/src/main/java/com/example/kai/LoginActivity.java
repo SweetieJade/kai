@@ -3,8 +3,6 @@ package com.example.kai;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
-import android.view.View;
-import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -26,7 +24,6 @@ public class LoginActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // Check persistent login BEFORE setContentView to avoid flash
         mAuth = FirebaseAuth.getInstance();
         FirebaseUser currentUser = mAuth.getCurrentUser();
         if (currentUser != null) {
@@ -56,7 +53,6 @@ public class LoginActivity extends AppCompatActivity {
             return;
         }
 
-        // Disable button while logging in so user can't double-tap
         loginButton.setEnabled(false);
         loginButton.setText("logging in...");
 
@@ -77,7 +73,7 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private void goHome() {
-        Intent intent = new Intent(this, HomeActivity.class);
+        Intent intent = new Intent(this, MainContainerActivity.class);
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(intent);
         finish();

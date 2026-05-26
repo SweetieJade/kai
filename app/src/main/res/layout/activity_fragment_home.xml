@@ -11,11 +11,10 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingBottom="16dp">
+        android:paddingBottom="24dp">
 
         <!-- Header -->
         <LinearLayout
-            android:id="@+id/homeHeaderBar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
@@ -44,7 +43,7 @@
                 <TextView
                     android:id="@+id/headerTagline"
                     android:text="your selfcare space 🌿"
-                    android:textSize="11sp"
+                    android:textSize="12sp"
                     android:textColor="#C09090"
                     android:letterSpacing="0.04"
                     android:layout_width="wrap_content"
@@ -56,8 +55,9 @@
 
         <!-- Greeting card -->
         <androidx.cardview.widget.CardView
+            android:text="@string/greeting_1"
             android:layout_width="match_parent"
-            android:layout_height="150dp"
+            android:layout_height="wrap_content"
             android:layout_marginLeft="20dp"
             android:layout_marginRight="20dp"
             android:layout_marginBottom="28dp"
@@ -68,10 +68,13 @@
             <TextView
                 android:id="@+id/sliderText"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_height="wrap_content"
                 android:fontFamily="serif"
                 android:gravity="center"
-                android:padding="24dp"
+                android:paddingTop="40dp"
+                android:paddingBottom="40dp"
+                android:paddingLeft="24dp"
+                android:paddingRight="24dp"
                 android:text="You are doing amazing 🌷"
                 android:textColor="#3D2C2C"
                 android:textSize="19sp" />
@@ -97,7 +100,8 @@
             android:layout_marginLeft="20dp"
             android:layout_marginRight="20dp"
             android:layout_marginBottom="14dp"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:baselineAligned="false">
 
             <androidx.cardview.widget.CardView
                 android:id="@+id/todoCard"
@@ -114,16 +118,17 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:minHeight="120dp"
                     android:gravity="center"
                     android:orientation="vertical"
-                    android:padding="20dp">
-                    <TextView android:text="📝" android:textSize="36sp"
+                    android:paddingTop="28dp"
+                    android:paddingBottom="28dp"
+                    android:paddingLeft="16dp"
+                    android:paddingRight="16dp">
+                    <TextView android:text="📝" android:textSize="40sp"
                         android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                    <TextView android:text="To-Do"
-                        android:textSize="15sp" android:textColor="#3D2C2C"
-                        android:textStyle="bold" android:fontFamily="serif"
-                        android:layout_marginTop="10dp"
+                    <TextView android:text="To-Do" android:textSize="15sp"
+                        android:textColor="#3D2C2C" android:textStyle="bold"
+                        android:fontFamily="serif" android:layout_marginTop="12dp"
                         android:layout_width="wrap_content" android:layout_height="wrap_content"/>
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
@@ -143,16 +148,17 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:minHeight="120dp"
                     android:gravity="center"
                     android:orientation="vertical"
-                    android:padding="20dp">
-                    <TextView android:text="😊" android:textSize="36sp"
+                    android:paddingTop="28dp"
+                    android:paddingBottom="28dp"
+                    android:paddingLeft="16dp"
+                    android:paddingRight="16dp">
+                    <TextView android:text="😊" android:textSize="40sp"
                         android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                    <TextView android:text="Emotions"
-                        android:textSize="15sp" android:textColor="#3D2C2C"
-                        android:textStyle="bold" android:fontFamily="serif"
-                        android:layout_marginTop="10dp"
+                    <TextView android:text="Emotions" android:textSize="15sp"
+                        android:textColor="#3D2C2C" android:textStyle="bold"
+                        android:fontFamily="serif" android:layout_marginTop="12dp"
                         android:layout_width="wrap_content" android:layout_height="wrap_content"/>
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
@@ -166,7 +172,8 @@
             android:layout_marginLeft="20dp"
             android:layout_marginRight="20dp"
             android:layout_marginBottom="28dp"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:baselineAligned="false">
 
             <androidx.cardview.widget.CardView
                 android:id="@+id/sleepCard"
@@ -183,16 +190,17 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:minHeight="120dp"
                     android:gravity="center"
                     android:orientation="vertical"
-                    android:padding="20dp">
-                    <TextView android:text="🌙" android:textSize="36sp"
+                    android:paddingTop="28dp"
+                    android:paddingBottom="28dp"
+                    android:paddingLeft="16dp"
+                    android:paddingRight="16dp">
+                    <TextView android:text="🌙" android:textSize="40sp"
                         android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                    <TextView android:text="Sleep"
-                        android:textSize="15sp" android:textColor="#3D2C2C"
-                        android:textStyle="bold" android:fontFamily="serif"
-                        android:layout_marginTop="10dp"
+                    <TextView android:text="Sleep" android:textSize="15sp"
+                        android:textColor="#3D2C2C" android:textStyle="bold"
+                        android:fontFamily="serif" android:layout_marginTop="12dp"
                         android:layout_width="wrap_content" android:layout_height="wrap_content"/>
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
@@ -212,21 +220,176 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:minHeight="120dp"
                     android:gravity="center"
                     android:orientation="vertical"
-                    android:padding="20dp">
-                    <TextView android:text="📔" android:textSize="36sp"
+                    android:paddingTop="28dp"
+                    android:paddingBottom="28dp"
+                    android:paddingLeft="16dp"
+                    android:paddingRight="16dp">
+                    <TextView android:text="📔" android:textSize="40sp"
                         android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                    <TextView android:text="Journal"
-                        android:textSize="15sp" android:textColor="#3D2C2C"
-                        android:textStyle="bold" android:fontFamily="serif"
-                        android:layout_marginTop="10dp"
+                    <TextView android:text="Journal" android:textSize="15sp"
+                        android:textColor="#3D2C2C" android:textStyle="bold"
+                        android:fontFamily="serif" android:layout_marginTop="12dp"
                         android:layout_width="wrap_content" android:layout_height="wrap_content"/>
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
         </LinearLayout>
+
+        <!-- Quick Stats section label -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="24dp"
+            android:layout_marginRight="24dp"
+            android:layout_marginBottom="14dp"
+            android:letterSpacing="0.1"
+            android:text="your stats 📊"
+            android:textColor="#C09090"
+            android:textSize="12sp" />
+
+        <!-- Stats card -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="20dp"
+            android:layout_marginRight="20dp"
+            android:layout_marginBottom="16dp"
+            app:cardCornerRadius="24dp"
+            app:cardBackgroundColor="#FFFFFF"
+            app:cardElevation="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="20dp">
+
+                <!-- Journal days -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:gravity="center">
+
+                    <TextView
+                        android:text="📔"
+                        android:textSize="24sp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="6dp"/>
+
+                    <TextView
+                        android:id="@+id/statJournalDays"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="—"
+                        android:textSize="20sp"
+                        android:textColor="#3D2C2C"
+                        android:fontFamily="serif"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="days journaled"
+                        android:textSize="11sp"
+                        android:textColor="#C09090"
+                        android:gravity="center" />
+
+                </LinearLayout>
+
+                <!-- Divider -->
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="match_parent"
+                    android:background="#F5EEEE"
+                    android:layout_marginLeft="8dp"
+                    android:layout_marginRight="8dp" />
+
+                <!-- Avg sleep -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:gravity="center">
+
+                    <TextView
+                        android:text="🌙"
+                        android:textSize="24sp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="6dp"/>
+
+                    <TextView
+                        android:id="@+id/statAvgSleep"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="—"
+                        android:textSize="20sp"
+                        android:textColor="#3D2C2C"
+                        android:fontFamily="serif"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="avg sleep hrs"
+                        android:textSize="11sp"
+                        android:textColor="#C09090"
+                        android:gravity="center" />
+
+                </LinearLayout>
+
+                <!-- Divider -->
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="match_parent"
+                    android:background="#F5EEEE"
+                    android:layout_marginLeft="8dp"
+                    android:layout_marginRight="8dp" />
+
+                <!-- Emotion days -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:gravity="center">
+
+                    <TextView
+                        android:text="🌸"
+                        android:textSize="24sp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="6dp"/>
+
+                    <TextView
+                        android:id="@+id/statEmotionDays"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="—"
+                        android:textSize="20sp"
+                        android:textColor="#3D2C2C"
+                        android:fontFamily="serif"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="moods logged"
+                        android:textSize="11sp"
+                        android:textColor="#C09090"
+                        android:gravity="center" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </androidx.cardview.widget.CardView>
 
     </LinearLayout>
 </ScrollView>

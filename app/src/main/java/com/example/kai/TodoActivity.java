@@ -1,9 +1,7 @@
 package com.example.kai;
 
-import android.annotation.SuppressLint;
-import android.content.ContentValues;
-import android.database.Cursor;
-import android.database.sqlite.SQLiteDatabase;
+import android.app.Dialog;
+import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
@@ -21,6 +19,10 @@ import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+
+import android.content.ContentValues;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -44,8 +46,6 @@ public class TodoActivity extends AppCompatActivity
 
     private final SimpleDateFormat fmt =
             new SimpleDateFormat("dd MMM, HH:mm", Locale.getDefault());
-
-    // ── Lifecycle ──────────────────────────────────────────────────
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -77,8 +77,6 @@ public class TodoActivity extends AppCompatActivity
         fabCompleted.setOnClickListener(v -> showCompletedDialog());
         helpBtn.setOnClickListener(v -> showTodoGuide());
 
-        makeDraggable(fabCompleted);
-
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override public void handleOnBackPressed() { finish(); }
         });
@@ -87,8 +85,6 @@ public class TodoActivity extends AppCompatActivity
             fabCompleted.postDelayed(this::showTodoGuide, 400);
         }
     }
-
-    // ── Load tasks from DB ─────────────────────────────────────────
 
     private void loadTasks() {
         todoList.clear();
@@ -121,8 +117,6 @@ public class TodoActivity extends AppCompatActivity
         activeAdapter.notifyDataSetChanged();
     }
 
-    // ── Guide ──────────────────────────────────────────────────────
-
     private void showTodoGuide() {
         GuideManager.GuideStep[] steps = {
                 new GuideManager.GuideStep("📝", "welcome to to-do!",
@@ -131,15 +125,15 @@ public class TodoActivity extends AppCompatActivity
                         "tap + in the top right to create\na new task with a title and\noptional description."),
                 new GuideManager.GuideStep("▶", "activate it",
                         "when you're ready to work on a task,\ntap activate to move it to\nthe active now section."),
+                new GuideManager.GuideStep("🍅", "pomodoro timer",
+                        "when you activate a task a 45-min\nfocus timer starts automatically.\nafter that, enjoy a 5-min break!"),
                 new GuideManager.GuideStep("✏", "edit anytime",
                         "tap the pencil to edit a task's\ntitle or description at any time."),
                 new GuideManager.GuideStep("🌸", "track your wins",
-                        "once done, tap ✓ complete.\nthe floating flower shows all\nyour completed tasks with timestamps!")
+                        "once done, tap ✓ complete.\nthe flower shows all\nyour completed tasks!")
         };
         GuideManager.showGuide(this, "todo", steps);
     }
-
-    // ── Add task dialog ────────────────────────────────────────────
 
     private void showAddTaskDialog() {
         showInputDialog(null, null, "new task 🌱", "add", (title, desc) -> {
@@ -154,8 +148,6 @@ public class TodoActivity extends AppCompatActivity
             Toast.makeText(this, "task added 📝", Toast.LENGTH_SHORT).show();
         });
     }
-
-    // ── Edit ───────────────────────────────────────────────────────
 
     @Override
     public void onEdit(Task task) {
@@ -179,8 +171,6 @@ public class TodoActivity extends AppCompatActivity
         );
     }
 
-    // ── Activate ───────────────────────────────────────────────────
-
     @Override
     public void onActivate(Task task) {
         showConfirmDialog(
@@ -197,11 +187,14 @@ public class TodoActivity extends AppCompatActivity
                     db.close();
                     loadTasks();
                     Toast.makeText(this, "let's go! ⚡", Toast.LENGTH_SHORT).show();
+
+                    // Launch Pomodoro
+                    Intent intent = new Intent(this, PomodoroActivity.class);
+                    intent.putExtra(PomodoroActivity.EXTRA_TASK_NAME, task.getTitle());
+                    startActivity(intent);
                 }
         );
     }
-
-    // ── Complete ───────────────────────────────────────────────────
 
     @Override
     public void onComplete(Task task) {
@@ -222,8 +215,6 @@ public class TodoActivity extends AppCompatActivity
                 }
         );
     }
-
-    // ── Completed tasks dialog ─────────────────────────────────────
 
     private void showCompletedDialog() {
         android.app.Dialog dialog = new android.app.Dialog(this);
@@ -267,7 +258,6 @@ public class TodoActivity extends AppCompatActivity
             }
         }
 
-        // Close button
         TextView closeBtn = makeText("close", 14, "#A08080", false);
         closeBtn.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams closeLp = new LinearLayout.LayoutParams(
@@ -282,8 +272,6 @@ public class TodoActivity extends AppCompatActivity
         styleBottomDialog(dialog);
         dialog.show();
     }
-
-    // ── Styled input dialog ────────────────────────────────────────
 
     private void showInputDialog(String existingTitle, String existingDesc,
                                  String heading, String btnLabel,
@@ -363,8 +351,6 @@ public class TodoActivity extends AppCompatActivity
         dialog.show();
     }
 
-    // ── Styled confirmation dialog ─────────────────────────────────
-
     private void showConfirmDialog(String emoji, String title, String message,
                                    String cardColor, String confirmLabel,
                                    Runnable onConfirm) {
@@ -377,25 +363,21 @@ public class TodoActivity extends AppCompatActivity
         root.setPadding(dp(28), dp(28), dp(28), dp(24));
         root.setBackgroundColor(Color.parseColor("#FFF8F0"));
 
-        // Emoji
         TextView emojiTv = makeText(emoji, 48, "#000000", false);
         emojiTv.setGravity(Gravity.CENTER);
         emojiTv.setPadding(0, 0, 0, dp(12));
         root.addView(emojiTv);
 
-        // Title
         TextView titleTv = makeText(title, 18, "#3D2C2C", true);
         titleTv.setGravity(Gravity.CENTER);
         titleTv.setPadding(0, 0, 0, dp(8));
         root.addView(titleTv);
 
-        // Message
         TextView msgTv = makeText(message, 13, "#A08080", false);
         msgTv.setGravity(Gravity.CENTER);
         msgTv.setPadding(0, 0, 0, dp(24));
         root.addView(msgTv);
 
-        // Confirm button
         TextView confirmBtn = makeText(confirmLabel, 15, "#3D2C2C", true);
         confirmBtn.setGravity(Gravity.CENTER);
         confirmBtn.setBackgroundColor(Color.parseColor(cardColor));
@@ -411,7 +393,6 @@ public class TodoActivity extends AppCompatActivity
 
         root.addView(spacer(8));
 
-        // Cancel
         TextView cancelBtn = makeText("not yet", 13, "#C09090", false);
         cancelBtn.setGravity(Gravity.CENTER);
         cancelBtn.setPadding(0, dp(8), 0, 0);
@@ -425,35 +406,6 @@ public class TodoActivity extends AppCompatActivity
         styleBottomDialog(dialog);
         dialog.show();
     }
-
-    // ── Floating flower drag ───────────────────────────────────────
-
-    @SuppressLint("ClickableViewAccessibility")
-    private void makeDraggable(View view) {
-        final float[] dX = {0}, dY = {0};
-        final boolean[] moved = {false};
-
-        view.setOnTouchListener((v, event) -> {
-            switch (event.getAction()) {
-                case MotionEvent.ACTION_DOWN:
-                    dX[0] = v.getX() - event.getRawX();
-                    dY[0] = v.getY() - event.getRawY();
-                    moved[0] = false;
-                    break;
-                case MotionEvent.ACTION_MOVE:
-                    v.setX(event.getRawX() + dX[0]);
-                    v.setY(event.getRawY() + dY[0]);
-                    moved[0] = true;
-                    break;
-                case MotionEvent.ACTION_UP:
-                    if (!moved[0]) v.performClick();
-                    break;
-            }
-            return true;
-        });
-    }
-
-    // ── Helpers ────────────────────────────────────────────────────
 
     private void styleBottomDialog(android.app.Dialog dialog) {
         Window window = dialog.getWindow();

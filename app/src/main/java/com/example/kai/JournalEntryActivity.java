@@ -1,6 +1,5 @@
 package com.example.kai;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.EditText;
@@ -87,20 +86,15 @@ public class JournalEntryActivity extends AppCompatActivity {
             return;
         }
 
-        saveBtn.setClickable(false);
+        // Dismiss immediately — don't wait for Firestore
+        Toast.makeText(this, "saved 🌸", Toast.LENGTH_SHORT).show();
+        finish();
 
+        // Save in background silently
         if (existingEntryId != null) {
             repo.update(existingEntryId, text, new JournalRepository.OnSaveListener() {
-                @Override public void onSuccess(String id) {
-                    Toast.makeText(JournalEntryActivity.this,
-                            "updated 🌸", Toast.LENGTH_SHORT).show();
-                    finish();
-                }
-                @Override public void onError(Exception e) {
-                    saveBtn.setClickable(true);
-                    Toast.makeText(JournalEntryActivity.this,
-                            "error saving", Toast.LENGTH_SHORT).show();
-                }
+                @Override public void onSuccess(String id) {}
+                @Override public void onError(Exception e) {}
             });
         } else {
             JournalEntry entry = new JournalEntry(
@@ -108,16 +102,8 @@ public class JournalEntryActivity extends AppCompatActivity {
                     new Timestamp(new Date()), JournalRepository.todayKey());
 
             repo.save(entry, new JournalRepository.OnSaveListener() {
-                @Override public void onSuccess(String id) {
-                    Toast.makeText(JournalEntryActivity.this,
-                            "saved 🌸", Toast.LENGTH_SHORT).show();
-                    finish();
-                }
-                @Override public void onError(Exception e) {
-                    saveBtn.setClickable(true);
-                    Toast.makeText(JournalEntryActivity.this,
-                            "error saving", Toast.LENGTH_SHORT).show();
-                }
+                @Override public void onSuccess(String id) {}
+                @Override public void onError(Exception e) {}
             });
         }
     }
@@ -126,16 +112,15 @@ public class JournalEntryActivity extends AppCompatActivity {
         new AlertDialog.Builder(this)
                 .setMessage("delete this entry?")
                 .setPositiveButton("yes, delete", (d, w) -> {
+                    // Dismiss immediately
+                    Toast.makeText(JournalEntryActivity.this,
+                            "deleted", Toast.LENGTH_SHORT).show();
+                    finish();
+
+                    // Delete in background
                     repo.delete(existingEntryId, new JournalRepository.OnDeleteListener() {
-                        @Override public void onSuccess() {
-                            Toast.makeText(JournalEntryActivity.this,
-                                    "deleted", Toast.LENGTH_SHORT).show();
-                            finish();
-                        }
-                        @Override public void onError(Exception e) {
-                            Toast.makeText(JournalEntryActivity.this,
-                                    "error deleting", Toast.LENGTH_SHORT).show();
-                        }
+                        @Override public void onSuccess() {}
+                        @Override public void onError(Exception e) {}
                     });
                 })
                 .setNegativeButton("cancel", null)

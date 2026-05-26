@@ -24,6 +24,7 @@
         android:text="enter your PIN"
         android:textSize="22sp"
         android:textColor="#3D2C2C"
+        android:gravity="center"
         android:layout_marginBottom="8dp" />
 
     <TextView
@@ -33,7 +34,8 @@
         android:text="your journal is private 🌸"
         android:textSize="13sp"
         android:textColor="#A08080"
-        android:layout_marginBottom="40dp" />
+        android:gravity="center"
+        android:layout_marginBottom="32dp" />
 
     <!-- PIN dots -->
     <LinearLayout
@@ -41,9 +43,9 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:layout_marginBottom="40dp" />
+        android:layout_marginBottom="16dp" />
 
-    <!-- PIN error -->
+    <!-- Error message -->
     <TextView
         android:id="@+id/pinErrorTv"
         android:layout_width="wrap_content"
@@ -51,32 +53,62 @@
         android:text=""
         android:textSize="13sp"
         android:textColor="#E08080"
-        android:layout_marginBottom="16dp" />
+        android:gravity="center"
+        android:visibility="gone"
+        android:layout_marginBottom="4dp" />
+
+    <!-- Success message -->
+    <TextView
+        android:id="@+id/pinSuccessTv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text=""
+        android:textSize="13sp"
+        android:textColor="#81C784"
+        android:gravity="center"
+        android:visibility="gone"
+        android:layout_marginBottom="4dp" />
+
+    <!-- Spacer -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="20dp" />
 
     <!-- Numpad -->
     <GridLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:columnCount="3"
-        android:rowCount="4">
+        android:rowCount="4"
+        android:layout_marginBottom="24dp">
 
-        <!-- Row 1: 1 2 3 -->
         <TextView android:id="@+id/pin1" style="@style/PinKey" android:text="1"/>
         <TextView android:id="@+id/pin2" style="@style/PinKey" android:text="2"/>
         <TextView android:id="@+id/pin3" style="@style/PinKey" android:text="3"/>
-        <!-- Row 2: 4 5 6 -->
         <TextView android:id="@+id/pin4" style="@style/PinKey" android:text="4"/>
         <TextView android:id="@+id/pin5" style="@style/PinKey" android:text="5"/>
         <TextView android:id="@+id/pin6" style="@style/PinKey" android:text="6"/>
-        <!-- Row 3: 7 8 9 -->
         <TextView android:id="@+id/pin7" style="@style/PinKey" android:text="7"/>
         <TextView android:id="@+id/pin8" style="@style/PinKey" android:text="8"/>
         <TextView android:id="@+id/pin9" style="@style/PinKey" android:text="9"/>
-        <!-- Row 4: bio 0 del -->
         <TextView android:id="@+id/pinBio" style="@style/PinKey" android:text="🪷"/>
         <TextView android:id="@+id/pin0" style="@style/PinKey" android:text="0"/>
         <TextView android:id="@+id/pinDel" style="@style/PinKey" android:text="⌫"/>
 
     </GridLayout>
+
+    <!-- Change PIN button -->
+    <TextView
+        android:id="@+id/changePinBtn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="change PIN"
+        android:textSize="12sp"
+        android:textColor="#C09090"
+        android:fontFamily="serif"
+        android:clickable="true"
+        android:focusable="true"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:padding="8dp" />
 
 </LinearLayout>

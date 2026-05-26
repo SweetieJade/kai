@@ -1,26 +1,44 @@
 {
   "project_info": {
-    "project_number": "477915408881",
-    "project_id": "kai2-e5e9c",
-    "storage_bucket": "kai2-e5e9c.firebasestorage.app"
+    "project_number": "730844751161",
+    "project_id": "kaii-6da7b",
+    "storage_bucket": "kaii-6da7b.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:477915408881:android:823cc6c0ac60481b44bc50",
+        "mobilesdk_app_id": "1:730844751161:android:b4af4d5118f1add02eb4e8",
         "android_client_info": {
           "package_name": "com.example.kai"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "730844751161-1iodnndrgonai1a3tqaogaodcr2abggv.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.kai",
+            "certificate_hash": "3f75565504392735acdcfca8ff1165168b4ac00a"
+          }
+        },
+        {
+          "client_id": "730844751161-f4t8etugpa09jakeu4cn9gv90i905ve0.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
-          "current_key": "AIzaSyBqdniG_yUPz4vdSbo-t1xPPE5fC8aefcg"
+          "current_key": "AIzaSyAHKY4nhIct0ThO1DKp_Q85bGU3IgTHnGw"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "730844751161-f4t8etugpa09jakeu4cn9gv90i905ve0.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }

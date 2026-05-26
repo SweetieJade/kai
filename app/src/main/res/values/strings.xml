@@ -1,3 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">kai</string>
+
+    <!-- Login & Auth -->
+    <string name="login_title">welcome</string>
+    <string name="login_subtitle">your selfcare space</string>
+    <string name="email_hint">email</string>
+    <string name="password_hint">password</string>
+    <string name="login_btn">login</string>
+    <string name="register_btn">create account</string>
+    <string name="register_title">join kai</string>
+
+    <!-- Home -->
+    <string name="header_tagline">your selfcare space 🌿</string>
+    <string name="section_your_space">your space 🌿</string>
+    <string name="section_your_stats">your stats 📊</string>
+    <string name="greeting_1">You are doing amazing 🌷</string>
+    <string name="greeting_2">Small steps still count ✨</string>
+    <string name="greeting_3">Take care of yourself 💌</string>
+    <string name="greeting_4">Rest is productive too 🌙</string>
+
+    <!-- Features -->
+    <string name="todo_label">To-Do</string>
+    <string name="emotions_label">Emotions</string>
+    <string name="sleep_label">Sleep</string>
+    <string name="journal_label">Journal</string>
+
+    <!-- Stats -->
+    <string name="stat_days_journaled">days journaled</string>
+    <string name="stat_avg_sleep">avg sleep hrs</string>
+    <string name="stat_moods_logged">moods logged</string>
+
+    <!-- Todo -->
+    <string name="todo_welcome">welcome to to-do!</string>
+    <string name="todo_desc">this is your personal task space.\nlet\'s show you how it works.</string>
+    <string name="todo_add">add a task</string>
+    <string name="todo_activate">activate it</string>
+    <string name="todo_pomodoro">pomodoro timer</string>
+    <string name="todo_edit">edit anytime</string>
+    <string name="todo_complete">track your wins</string>
+    <string name="new_task">new task 🌱</string>
+    <string name="task_title">task title</string>
+    <string name="task_desc">description (optional)</string>
+    <string name="add">add</string>
+    <string name="save">save</string>
+    <string name="cancel">cancel</string>
+    <string name="edit_task">edit task ✏️</string>
+    <string name="activate_task">activate task?</string>
+    <string name="ready_work">ready to work on</string>
+    <string name="yes_activate">yes, activate!</string>
+    <string name="complete_task">mark as done?</string>
+    <string name="finished">you finished</string>
+    <string name="thats_amazing">that\'s amazing!</string>
+    <string name="yes_done">yes, i\'m done!</string>
+    <string name="completed">completed 🌸</string>
+    <string name="nothing_completed">nothing completed yet ✨\nkeep going!</string>
+    <string name="task_added">task added 📝</string>
+    <string name="task_updated">task updated ✅</string>
+    <string name="lets_go">let\'s go! ⚡</string>
+    <string name="great_job">great job! 🌸</string>
+
+    <!-- Sleep -->
+    <string name="log_sleep">log your sleep 🌙</string>
+    <string name="fell_asleep">fell asleep</string>
+    <string name="woke_up">woke up</string>
+    <string name="sleep_quality">sleep quality</string>
+    <string name="tap_times">tap the times above to change them 👆</string>
+    <string name="note_optional">a note (optional)</string>
+    <string name="how_sleep">how did you sleep?</string>
+    <string name="check_times">check your times — something looks off 🌙</string>
+    <string name="sleep_logged">sleep logged ✨</string>
+    <string name="sweet_dreams">sweet dreams 🌸</string>
+    <string name="until_break">until break time</string>
+    <string name="no_data">no data yet</string>
+    <string name="log_first_sleep">log your first sleep 🌙</string>
+    <string name="avg_sleep_week">avg %.1f hrs this week</string>
+    <string name="connection_error">couldn\'t save — check connection 🌙</string>
+
+    <!-- Journal -->
+    <string name="journal_title">your journal</string>
+    <string name="journal_desc">this is your private space.\nwrite freely or follow a daily prompt.\nyour entries are protected by PIN.</string>
+    <string name="guided_prompts">guided prompts</string>
+    <string name="free_write">free write</string>
+    <string name="calendar_view">calendar view</string>
+    <string name="new_entry">new entry</string>
+    <string name="blank_page">blank page, your words</string>
+    <string name="todays_prompt">today\'s prompt</string>
+    <string name="pin_setup">setup</string>
+    <string name="pin_unlock">unlock</string>
+
+    <!-- Account -->
+    <string name="account_tab">Account</string>
+    <string name="nickname">nickname</string>
+    <string name="language">language</string>
+    <string name="change_pin">change PIN</string>
+    <string name="logout">logout</string>
+
+    <!-- Languages -->
+    <string name="lang_en">English</string>
+    <string name="lang_ru">Русский</string>
+    <string name="lang_zh">中文</string>
 </resources>

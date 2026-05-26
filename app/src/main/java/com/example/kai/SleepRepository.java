@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-public class Sleeprepository {
+public class SleepRepository {
 
     private static final String COLLECTION = "sleep_entries";
 
@@ -31,7 +31,7 @@ public class Sleeprepository {
         void onError(Exception e);
     }
 
-    public Sleeprepository() {
+    public SleepRepository() {
         db     = FirebaseFirestore.getInstance();
         userId = FirebaseAuth.getInstance().getCurrentUser() != null
                 ? FirebaseAuth.getInstance().getCurrentUser().getUid()

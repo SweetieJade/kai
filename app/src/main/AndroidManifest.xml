@@ -8,34 +8,60 @@
     <application
         android:allowBackup="true"
         android:hardwareAccelerated="true"
-        android:label="Kai"
         android:icon="@mipmap/ic_launcher"
+        android:label="Kai"
         android:theme="@style/Theme.Material3.DayNight.NoActionBar">
-
+        <activity
+            android:name=".PomodoroActivity"
+            android:exported="false" />
         <activity
             android:name=".MainContainerActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
+
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
-        <activity android:name=".LoginActivity" android:exported="false" />
-        <activity android:name=".RegisterActivity" android:exported="false" />
-        <activity android:name=".TodoActivity" android:exported="false" />
-        <activity android:name=".EmotionActivity" android:exported="false" />
-        <activity android:name=".LogTypeActivity" android:exported="false" />
-        <activity android:name=".FlowerSelectActivity" android:exported="false" />
-        <activity android:name=".EmotionNoteActivity" android:exported="false"
+        <activity
+            android:name=".LoginActivity"
+            android:exported="false" />
+        <activity
+            android:name=".RegisterActivity"
+            android:exported="false" />
+        <activity
+            android:name=".TodoActivity"
+            android:exported="false" />
+        <activity
+            android:name=".EmotionActivity"
+            android:exported="false" />
+        <activity
+            android:name=".LogTypeActivity"
+            android:exported="false" />
+        <activity
+            android:name=".FlowerSelectActivity"
+            android:exported="false" />
+        <activity
+            android:name=".EmotionNoteActivity"
+            android:exported="false"
             android:windowSoftInputMode="adjustResize" />
-        <activity android:name=".GardenActivity" android:exported="false" />
-        <activity android:name=".JournalActivity" android:exported="false" />
-        <activity android:name=".JournalEntryActivity" android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity android:name=".PinLockActivity" android:exported="false" />
-        <activity android:name=".SleepActivity" android:exported="false" />
+        <activity
+            android:name=".GardenActivity"
+            android:exported="false" />
 
+        <activity
+            android:name=".JournalActivity"
+            android:exported="false" />
+        <activity
+            android:name=".JournalEntryActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".PinLockActivity"
+            android:exported="false" />
+        <activity
+            android:name=".SleepActivity"
+            android:exported="false" />
     </application>
 
 </manifest>
